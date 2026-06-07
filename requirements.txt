@@ -1,0 +1,16 @@
+# Kantor AI - Multi-Agent Digital Agency
+# Framework utama untuk membuat "tim" AI agent berbasis peran
+crewai>=0.80.0
+
+# Dukungan banyak provider LLM (Groq, Gemini, OpenAI, dll) untuk CrewAI
+litellm>=1.40.0
+
+# Untuk membaca konfigurasi dari file .env (API key, model, dll)
+python-dotenv>=1.0.1
+
+# Untuk tampilan terminal yang lebih rapi & berwarna
+rich>=13.7.0
+
+# Web app (backend API + server)
+fastapi>=0.110.0
+uvicorn[standard]>=0.29.0

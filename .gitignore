@@ -1,0 +1,19 @@
+# Rahasia / API key - JANGAN pernah di-commit
+.env
+
+# Python
+__pycache__/
+*.py[cod]
+*.egg-info/
+.venv/
+venv/
+env/
+
+# Output / log
+*.log
+output/
+.DS_Store
+
+# Artefak hasil run (di-generate ulang setiap analisis)
+demo_output.md
+sop_kpi_output.md

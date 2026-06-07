@@ -1,0 +1,306 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Kantor AI — Agensi Digital Virtual</title>
+  <style>
+    :root {
+      --bg: #0f1220;
+      --panel: #181c2e;
+      --panel-2: #1f2438;
+      --border: #2c3350;
+      --text: #e7e9f0;
+      --muted: #9aa0bd;
+      --accent: #6c8cff;
+      --accent-2: #46d1a0;
+      --warn: #f5b94d;
+      --bad: #ff6b6b;
+      --good: #46d1a0;
+    }
+    * { box-sizing: border-box; }
+    body {
+      margin: 0;
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+      background: var(--bg);
+      color: var(--text);
+      line-height: 1.55;
+    }
+    .wrap { max-width: 920px; margin: 0 auto; padding: 28px 20px 80px; }
+    header { text-align: center; margin-bottom: 26px; }
+    header h1 { font-size: 28px; margin: 0 0 6px; }
+    header .sub { color: var(--muted); font-size: 15px; }
+    .team {
+      display: flex; flex-wrap: wrap; gap: 8px; justify-content: center;
+      margin-top: 14px;
+    }
+    .chip {
+      background: var(--panel-2); border: 1px solid var(--border);
+      padding: 5px 11px; border-radius: 999px; font-size: 12.5px; color: var(--muted);
+    }
+    .card {
+      background: var(--panel); border: 1px solid var(--border);
+      border-radius: 16px; padding: 20px; margin-bottom: 18px;
+    }
+    label { font-weight: 600; display: block; margin-bottom: 8px; }
+    textarea {
+      width: 100%; min-height: 110px; resize: vertical;
+      background: var(--panel-2); color: var(--text);
+      border: 1px solid var(--border); border-radius: 12px;
+      padding: 13px 14px; font-size: 15px; font-family: inherit;
+    }
+    textarea:focus { outline: none; border-color: var(--accent); }
+    .hint { color: var(--muted); font-size: 13px; margin-top: 8px; }
+    .row { display: flex; gap: 12px; align-items: center; margin-top: 14px; flex-wrap: wrap; }
+    button {
+      background: linear-gradient(135deg, var(--accent), #8a7bff);
+      color: white; border: none; border-radius: 12px;
+      padding: 12px 22px; font-size: 15px; font-weight: 600; cursor: pointer;
+      transition: transform .05s ease, opacity .2s;
+    }
+    button:hover { transform: translateY(-1px); }
+    button:disabled { opacity: .5; cursor: not-allowed; transform: none; }
+    .ghost {
+      background: transparent; border: 1px solid var(--border); color: var(--muted);
+      font-weight: 500;
+    }
+    .progress-wrap { margin: 18px 0 8px; display: none; }
+    .bar { height: 8px; background: var(--panel-2); border-radius: 999px; overflow: hidden; }
+    .bar > i { display: block; height: 100%; width: 0%;
+      background: linear-gradient(90deg, var(--accent), var(--accent-2)); transition: width .4s ease; }
+    .progress-label { font-size: 13px; color: var(--muted); margin-top: 8px; }
+    .step {
+      background: var(--panel); border: 1px solid var(--border);
+      border-radius: 14px; margin-bottom: 12px; overflow: hidden;
+      animation: pop .25s ease;
+    }
+    @keyframes pop { from { opacity: 0; transform: translateY(6px); } to { opacity: 1; transform: none; } }
+    .step > .head {
+      display: flex; align-items: center; gap: 10px; padding: 13px 16px;
+      cursor: pointer; user-select: none; background: var(--panel-2);
+    }
+    .step > .head .emoji { font-size: 20px; }
+    .step > .head .title { font-weight: 600; }
+    .step > .head .tag { margin-left: auto; font-size: 12px; color: var(--muted); }
+    .step > .body { padding: 14px 16px; white-space: pre-wrap; font-size: 14px; color: #d6d9ea; }
+    .step.collapsed > .body { display: none; }
+    .final {
+      border: 1px solid var(--accent-2);
+      background: linear-gradient(180deg, rgba(70,209,160,.08), transparent);
+    }
+    .verdict-badge {
+      display: inline-block; padding: 6px 14px; border-radius: 999px;
+      font-weight: 700; font-size: 14px; margin: 4px 0 10px;
+    }
+    .v-good { background: rgba(70,209,160,.15); color: var(--good); border: 1px solid var(--good); }
+    .v-mid  { background: rgba(245,185,77,.15); color: var(--warn); border: 1px solid var(--warn); }
+    .v-bad  { background: rgba(255,107,107,.15); color: var(--bad); border: 1px solid var(--bad); }
+    .error-box {
+      border: 1px solid var(--bad); background: rgba(255,107,107,.1);
+      color: #ffd0d0; padding: 14px 16px; border-radius: 12px; margin-top: 14px;
+    }
+    .banner {
+      border-radius: 12px; padding: 11px 14px; font-size: 14px; margin-bottom: 16px;
+      display: none;
+    }
+    .banner.warn { display: block; background: rgba(245,185,77,.12); border: 1px solid var(--warn); color: #ffe6b8; }
+    .spinner {
+      width: 15px; height: 15px; border: 2px solid rgba(255,255,255,.3);
+      border-top-color: #fff; border-radius: 50%; display: inline-block;
+      animation: spin .7s linear infinite; vertical-align: -2px;
+    }
+    @keyframes spin { to { transform: rotate(360deg); } }
+    code { background: var(--panel-2); padding: 2px 6px; border-radius: 6px; }
+  </style>
+</head>
+<body>
+  <div class="wrap">
+    <header>
+      <h1>🏢 Kantor AI</h1>
+      <div class="sub">Agensi Digital Virtual — tim AI yang menganalisis ide produk Anda dengan jujur &amp; tegas</div>
+      <div class="team">
+        <span class="chip">🎧 Customer Service</span>
+        <span class="chip">🧩 Prompt Engineer</span>
+        <span class="chip">📣 Marketing</span>
+        <span class="chip">💰 Sales</span>
+        <span class="chip">🚀 Business Dev</span>
+        <span class="chip">📊 Finance</span>
+        <span class="chip">👔 Director</span>
+      </div>
+    </header>
+
+    <div id="banner" class="banner"></div>
+
+    <div class="card">
+      <label for="ide">Ceritakan ide produk Anda (webapp / aplikasi / landing page)</label>
+      <textarea id="ide" placeholder="Contoh: Saya ingin membuat aplikasi mobile untuk menyewakan sepeda harian khusus mahasiswa di area kampus. Mahasiswa bisa pinjam lewat aplikasi, bayar pakai e-wallet, dan kembalikan di titik parkir kampus."></textarea>
+      <div class="hint">Semakin jelas ide Anda, semakin tajam analisis tim. Tim akan tetap jujur jika ide perlu diperbaiki. 😉</div>
+      <div class="row">
+        <button id="btn-analyze">🚀 Analisis Ide Saya</button>
+        <button id="btn-reset" class="ghost" style="display:none;">Mulai Lagi</button>
+        <span id="status" class="hint" style="margin:0;"></span>
+      </div>
+
+      <div id="progress" class="progress-wrap">
+        <div class="bar"><i id="bar-fill"></i></div>
+        <div id="progress-label" class="progress-label"></div>
+      </div>
+    </div>
+
+    <div id="results"></div>
+  </div>
+
+  <script>
+    const LABELS_ORDER = [
+      "Customer Service", "Prompt Engineer", "Marketing",
+      "Sales", "Business Development", "Finance", "Project Director"
+    ];
+
+    const $ = (id) => document.getElementById(id);
+    const btn = $("btn-analyze");
+    const btnReset = $("btn-reset");
+    const results = $("results");
+    const statusEl = $("status");
+    const progress = $("progress");
+    const barFill = $("bar-fill");
+    const progressLabel = $("progress-label");
+    const banner = $("banner");
+
+    // Render markdown sederhana (bold + heading ringan) dengan escape HTML.
+    function escapeHtml(s) {
+      return s.replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;");
+    }
+    function renderText(s) {
+      let html = escapeHtml(s);
+      html = html.replace(/\*\*(.+?)\*\*/g, "<strong>$1</strong>");
+      return html;
+    }
+
+    function verdictClass(text) {
+      const t = text.toUpperCase();
+      if (t.includes("SUDAH BAGUS")) return "v-good";
+      if (t.includes("SETENGAH MATANG")) return "v-mid";
+      if (t.includes("KURANG BAGUS")) return "v-bad";
+      return "v-mid";
+    }
+    function verdictWord(text) {
+      const t = text.toUpperCase();
+      if (t.includes("SUDAH BAGUS")) return "✅ SUDAH BAGUS";
+      if (t.includes("SETENGAH MATANG")) return "🟡 SETENGAH MATANG";
+      if (t.includes("KURANG BAGUS")) return "🔴 KURANG BAGUS";
+      return "🟡 PERLU DITINJAU";
+    }
+
+    function addStep(ev) {
+      const div = document.createElement("div");
+      div.className = "step";
+      div.innerHTML = `
+        <div class="head">
+          <span class="emoji">${ev.emoji}</span>
+          <span class="title">${ev.label}</span>
+          <span class="tag">Langkah ${ev.langkah}/${ev.total} ✓</span>
+        </div>
+        <div class="body">${renderText(ev.output || "")}</div>`;
+      div.querySelector(".head").addEventListener("click", () => div.classList.toggle("collapsed"));
+      results.appendChild(div);
+      barFill.style.width = Math.round((ev.langkah / ev.total) * 100) + "%";
+      progressLabel.textContent = `Selesai: ${ev.label} (${ev.langkah}/${ev.total})`;
+    }
+
+    function addFinal(text) {
+      const div = document.createElement("div");
+      div.className = "step final";
+      div.innerHTML = `
+        <div class="head">
+          <span class="emoji">🏁</span>
+          <span class="title">Vonis Akhir — Project Director</span>
+        </div>
+        <div class="body">
+          <span class="verdict-badge ${verdictClass(text)}">${verdictWord(text)}</span>
+          <div>${renderText(text)}</div>
+        </div>`;
+      results.appendChild(div);
+      barFill.style.width = "100%";
+      progressLabel.textContent = "Analisis selesai! 🎉";
+    }
+
+    function showError(msg) {
+      const div = document.createElement("div");
+      div.className = "error-box";
+      div.innerHTML = "⚠️ " + escapeHtml(msg);
+      results.appendChild(div);
+    }
+
+    function setRunning(on) {
+      btn.disabled = on;
+      $("ide").disabled = on;
+      progress.style.display = on ? "block" : "block";
+      statusEl.innerHTML = on ? '<span class="spinner"></span> Tim sedang rapat menganalisis...' : "";
+      btnReset.style.display = on ? "none" : "inline-block";
+    }
+
+    async function analyze() {
+      const ide = $("ide").value.trim();
+      if (!ide) { alert("Tuliskan ide Anda dulu ya 🙂"); return; }
+      results.innerHTML = "";
+      barFill.style.width = "0%";
+      setRunning(true);
+
+      try {
+        const resp = await fetch("/api/analyze", {
+          method: "POST",
+          headers: { "Content-Type": "application/json" },
+          body: JSON.stringify({ ide })
+        });
+        const reader = resp.body.getReader();
+        const decoder = new TextDecoder();
+        let buffer = "";
+
+        while (true) {
+          const { value, done } = await reader.read();
+          if (done) break;
+          buffer += decoder.decode(value, { stream: true });
+          let lines = buffer.split("\n");
+          buffer = lines.pop();
+          for (const line of lines) {
+            if (!line.trim()) continue;
+            let ev;
+            try { ev = JSON.parse(line); } catch (e) { continue; }
+            if (ev.type === "start") {
+              progressLabel.textContent = "Memulai... tim sedang membaca ide Anda.";
+            } else if (ev.type === "step") {
+              addStep(ev);
+            } else if (ev.type === "final") {
+              addFinal(ev.output);
+            } else if (ev.type === "error") {
+              showError(ev.message);
+            }
+          }
+        }
+      } catch (e) {
+        showError("Terjadi kesalahan koneksi: " + e.message);
+      } finally {
+        setRunning(false);
+      }
+    }
+
+    async function checkHealth() {
+      try {
+        const r = await fetch("/api/health");
+        const d = await r.json();
+        if (!d.siap) {
+          banner.className = "banner warn";
+          banner.innerHTML = `⚠️ API key belum diatur. Isi <code>${d.butuh_key}</code> di file <code>.env</code> untuk model <code>${d.model}</code>, lalu jalankan ulang server.`;
+        }
+      } catch (e) { /* abaikan */ }
+    }
+
+    btn.addEventListener("click", analyze);
+    btnReset.addEventListener("click", () => {
+      results.innerHTML = ""; barFill.style.width = "0%";
+      progressLabel.textContent = ""; $("ide").focus();
+    });
+    checkHealth();
+  </script>
+</body>
+</html>
