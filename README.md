@@ -130,3 +130,26 @@ konkret berbasis angka**.
 - **Chat bolak-balik** agar pengguna bisa menjawab pertanyaan klarifikasi.
 - Menyimpan hasil ke database & ekspor PDF.
 - Beralih ke model berbayar untuk analisis yang lebih dalam & konsisten.
+
+
+## 🌐 Deploy GRATIS ke Internet (Render)
+
+Agar website bisa diakses siapa saja lewat link (termasuk dari HP), deploy
+gratis ke [Render](https://render.com):
+
+[![Deploy to Render](https://render.com/images/deploy-to-render-button.svg)](https://render.com/deploy?repo=https://github.com/gagasa-best/Kantor-AI)
+
+### Langkah (sekali saja, ~5 menit):
+1. Buka <https://render.com> → **Sign up** pakai akun **GitHub** Anda.
+2. Klik **New** → **Blueprint** → pilih repo **Kantor-AI** (Render otomatis
+   membaca file `render.yaml`).
+3. Render akan minta isi **GROQ_API_KEY** → tempel API key Groq Anda
+   (yang diawali `gsk_...`). Ini rahasia & hanya tersimpan di Render.
+4. Klik **Apply** / **Create** → tunggu proses build (±3-5 menit).
+5. Selesai! Anda dapat link publik seperti `https://kantor-ai.onrender.com`.
+
+> ⚠️ Catatan tier gratis Render:
+> - Situs "tidur" setelah ±15 menit tidak dipakai; akses pertama setelah tidur
+>   butuh ±30-60 detik untuk "bangun". Wajar untuk paket gratis.
+> - Model gratis Groq punya batas token harian. Untuk situs yang dipakai banyak
+>   orang, pertimbangkan API berbayar agar tidak cepat habis.

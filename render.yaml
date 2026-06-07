@@ -1,0 +1,28 @@
+# =========================================================
+#  Konfigurasi deploy GRATIS ke Render (https://render.com)
+# =========================================================
+# File ini membuat Render otomatis tahu cara menjalankan website
+# Kantor AI. Anda cukup menghubungkan repo GitHub ini ke Render.
+#
+# CATATAN: GROQ_API_KEY TIDAK ditulis di sini (rahasia). Anda isi
+# manual di dashboard Render (sync: false), supaya aman.
+# ---------------------------------------------------------
+services:
+  - type: web
+    name: kantor-ai
+    runtime: python
+    plan: free
+    buildCommand: pip install -r requirements.txt
+    startCommand: uvicorn app:app --host 0.0.0.0 --port $PORT
+    envVars:
+      - key: PYTHON_VERSION
+        value: 3.11.9
+      # Model gratis Groq. Pakai 8b-instant untuk situs publik karena
+      # jatah hariannya lebih longgar & lebih cepat.
+      - key: MODEL
+        value: groq/llama-3.1-8b-instant
+      - key: MAX_TOKENS
+        value: "2500"
+      # API key RAHASIA - diisi manual di dashboard Render, bukan di repo.
+      - key: GROQ_API_KEY
+        sync: false
