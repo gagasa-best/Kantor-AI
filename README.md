@@ -1,3 +1,13 @@
+---
+title: Kantor AI
+emoji: 🏢
+colorFrom: blue
+colorTo: indigo
+sdk: docker
+app_port: 7860
+pinned: false
+---
+
 # 🏢 Kantor AI — Konsultan Bisnis Virtual Multi-Agent
 
 Sistem **multi-agent** (CrewAI) yang berperan seperti satu kantor konsultan:
